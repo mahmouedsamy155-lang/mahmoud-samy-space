@@ -59,7 +59,11 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       (async () => {
         try {
-          const response = await fetch(request)
+          // Never let a slow network hold the splash screen: fall back after 4s.
+          const response = await Promise.race([
+            fetch(request),
+            new Promise((resolve) => setTimeout(() => resolve(null), 4000)),
+          ])
           if (response && response.ok) {
             putInCache('./index.html', response)
             return response
