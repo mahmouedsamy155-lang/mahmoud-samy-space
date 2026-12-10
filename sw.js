@@ -3,18 +3,25 @@
    - activate: keep the previous cache as a backup and only drop older ones
    - navigate: network first, then ANY cached copy of the shell, then a readable
      offline page (never a blank screen) */
-const BUILD = '20261211-31'
+const BUILD = '20261211-32'
 const CACHE = `mahmoud-samy-${BUILD}`
 // Caches left on this origin by an earlier, unrelated app. They are removed once
 // so a stale copy of the old shell can never answer a request here.
 const LEGACY_CACHES = ['nur-v547']
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './favicon.png']
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icons/daftari-192.png',
+  './icons/daftari-512.png',
+  './icons/daftari-favicon-32.png',
+]
 
 const OFFLINE_PAGE = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>محمود سامي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>دفتری</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#faf8f2;color:#2b2419;text-align:center;padding:24px}
 div{max-width:22rem}p{line-height:1.8;color:#6b6255}button{margin-top:16px;padding:12px 22px;border-radius:12px;border:0;background:#aa813c;color:#fff;font-size:16px;font-weight:600}</style>
-</head><body><div><h1 style="font-size:20px">محمود سامي</h1>
+</head><body><div><h1 style="font-size:20px">دفتری</h1>
 <p>التطبيق لم يستطع التحميل الآن. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.</p>
 <button onclick="location.reload()">إعادة المحاولة</button></div></body></html>`
 

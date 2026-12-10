@@ -1,18 +1,26 @@
 {
   "id": "./",
-  "name": "محمود سامي",
-  "short_name": "محمود سامي",
-  "description": "مساحة شخصية للمهام والمذكرات والمعلومات، تعمل بدون اتصال وتُحفظ على جهازك.",
+  "name": "دفتری",
+  "short_name": "دفتری",
+  "description": "دفتری: مساحة شخصية للمهام والمذكرات والمعلومات، تعمل بدون اتصال وتُحفظ على جهازك.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#faf8f2",
-  "theme_color": "#aa813c",
+  "theme_color": "#029d9d",
   "categories": ["productivity", "utilities"],
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "./icons/daftari-72.png", "sizes": "72x72", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/daftari-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/daftari-128.png", "sizes": "128x128", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/daftari-144.png", "sizes": "144x144", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/daftari-152.png", "sizes": "152x152", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/daftari-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/daftari-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/daftari-256.png", "sizes": "256x256", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/daftari-384.png", "sizes": "384x384", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/daftari-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
