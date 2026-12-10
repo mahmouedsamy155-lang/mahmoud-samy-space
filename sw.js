@@ -3,7 +3,11 @@
    - activate: keep the previous cache as a backup and only drop older ones
    - navigate: network first, then ANY cached copy of the shell, then a readable
      offline page (never a blank screen) */
-const CACHE = 'mahmoud-samy-v3'
+const BUILD = '20261210-13'
+const CACHE = `mahmoud-samy-${BUILD}`
+// Caches left on this origin by an earlier, unrelated app. They are removed once
+// so a stale copy of the old shell can never answer a request here.
+const LEGACY_CACHES = ['nur-v547']
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './favicon.png']
 
 const OFFLINE_PAGE = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
@@ -36,9 +40,9 @@ self.addEventListener('activate', (event) => {
       const keys = await caches.keys()
       const mine = keys.filter((key) => key.startsWith('mahmoud-samy-'))
       const previous = mine.filter((key) => key !== CACHE).sort().slice(-1)
-      await Promise.all(
-        mine.filter((key) => key !== CACHE && !previous.includes(key)).map((key) => caches.delete(key)),
-      )
+      const stale = mine.filter((key) => key !== CACHE && !previous.includes(key))
+      const foreign = keys.filter((key) => !key.startsWith('mahmoud-samy-') && LEGACY_CACHES.includes(key))
+      await Promise.all([...stale, ...foreign].map((key) => caches.delete(key)))
       await self.clients.claim()
     })(),
   )
