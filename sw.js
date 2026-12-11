@@ -3,7 +3,7 @@
    - activate: keep the previous cache as a backup and only drop older ones
    - navigate: network first, then ANY cached copy of the shell, then a readable
      offline page (never a blank screen) */
-const BUILD = '20261211-53'
+const BUILD = '20261211-54'
 const CACHE = `mahmoud-samy-${BUILD}`
 // Caches left on this origin by an earlier, unrelated app. They are removed once
 // so a stale copy of the old shell can never answer a request here.
