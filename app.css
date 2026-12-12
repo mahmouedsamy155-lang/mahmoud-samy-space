@@ -29,3 +29,18 @@ nav button .nav-pill{transition:transform .18s cubic-bezier(.22,.61,.36,1)}
 nav button:active .nav-pill{transform:scale(.88)}
 .chip-teal:active,.chip-gold:active{transform:scale(.96)}
 .tile:active{transform:scale(.94)}
+
+/* ---- perf pass (20261212-83): cheaper glass on phones, same look ---- */
+html:not(.plain) body::before{-webkit-filter:none;filter:none}
+@media (max-width: 767px){
+  html:not(.plain) .card,html:not(.plain) .info-box{-webkit-backdrop-filter:none;backdrop-filter:none}
+  html:not(.plain) .icon-square,html:not(.plain) .tile,html:not(.plain) .nav-pill,html:not(.plain) .chip-teal,html:not(.plain) .chip-gold,html:not(.plain) .chip-cream{-webkit-backdrop-filter:none;backdrop-filter:none}
+  html:not(.plain) header.bar-cream{-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
+  html:not(.plain) nav.glass-bar{-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+  html:not(.plain) .sheet-surface{-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+}
+@media (max-width: 767px){
+  html:not(.plain) header.bar-cream{-webkit-backdrop-filter:blur(6px) saturate(140%);backdrop-filter:blur(6px) saturate(140%)}
+  html:not(.plain) nav.glass-bar{-webkit-backdrop-filter:blur(6px) saturate(140%);backdrop-filter:blur(6px) saturate(140%)}
+  html:not(.plain) .sheet-surface{-webkit-backdrop-filter:blur(8px) saturate(140%);backdrop-filter:blur(8px) saturate(140%)}
+}
