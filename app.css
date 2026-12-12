@@ -44,3 +44,19 @@ html:not(.plain) body::before{-webkit-filter:none;filter:none}
   html:not(.plain) nav.glass-bar{-webkit-backdrop-filter:blur(6px) saturate(140%);backdrop-filter:blur(6px) saturate(140%)}
   html:not(.plain) .sheet-surface{-webkit-backdrop-filter:blur(8px) saturate(140%);backdrop-filter:blur(8px) saturate(140%)}
 }
+
+/* ---- motion pass (20261212-85): felt feedback on every press, cheap enough for phones ---- */
+@keyframes daftari-press-in{0%{scale:1}100%{scale:.955}}
+button:not(:disabled),[role=button],a[href],summary{
+  transition:scale .13s cubic-bezier(.22,.61,.36,1),background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,opacity .2s ease}
+button:not(:disabled):active,[role=button]:active{scale:.955}
+button:disabled{opacity:.72}
+nav button:active{scale:.93}
+@media (hover:hover) and (pointer:fine){
+  button:not(:disabled):hover,[role=button]:hover{box-shadow:0 6px 18px -12px rgba(43,36,25,.55)}
+  .card:hover{box-shadow:0 10px 28px -22px rgba(43,36,25,.7)}
+}
+@media (prefers-reduced-motion: reduce){
+  button,[role=button],a[href]{transition:none}
+  button:active,[role=button]:active,nav button:active{scale:1}
+}
