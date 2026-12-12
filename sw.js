@@ -3,7 +3,7 @@
    - activate: keep the previous cache as a backup and only drop older ones
    - navigate: network first, then ANY cached copy of the shell, then a readable
      offline page (never a blank screen) */
-const BUILD = '20261212-85'
+const BUILD = '20261212-86'
 const CACHE = `mahmoud-samy-${BUILD}`
 // Caches left on this origin by an earlier, unrelated app. They are removed once
 // so a stale copy of the old shell can never answer a request here.
@@ -11,13 +11,14 @@ const LEGACY_CACHES = ['nur-v547']
 const ASSETS = [
   './',
   './index.html',
-  './app.css?v=20261212-85',
-  './app.1.js?v=20261212-85',
-  './app.2.js?v=20261212-85',
-  './app.3.js?v=20261212-85',
-  './app.4.js?v=20261212-85',
-  './app.5.js?v=20261212-85',
-  './app.6.js?v=20261212-85',
+  './app.css?v=20261212-86',
+  './app.1.js?v=20261212-86',
+  './app.2.js?v=20261212-86',
+  './app.3.js?v=20261212-86',
+  './app.4.js?v=20261212-86',
+  './app.5.js?v=20261212-86',
+  './app.6.js?v=20261212-86',
+  './app.7.js?v=20261212-86',
   './manifest.webmanifest',
   './icons/daftari-192.png',
   './icons/daftari-512.png',
