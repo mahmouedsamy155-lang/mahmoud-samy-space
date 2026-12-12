@@ -60,3 +60,11 @@ nav button:active{scale:.93}
   button,[role=button],a[href]{transition:none}
   button:active,[role=button]:active,nav button:active{scale:1}
 }
+
+/* ---- polish pass (20261212-86) ---- */
+.sheet-fade{display:none!important}
+@keyframes daftari-in{0%{opacity:0;transform:translateY(7px) scale(.995)}100%{opacity:1;transform:none}}
+@keyframes daftari-pop{0%{scale:1}35%{scale:.93}100%{scale:1}}
+.daftari-in{animation:daftari-in .34s cubic-bezier(.22,.61,.36,1) both}
+.daftari-pop{animation:daftari-pop .26s cubic-bezier(.22,.61,.36,1)}
+@media (prefers-reduced-motion: reduce){.daftari-in,.daftari-pop{animation:none}}
